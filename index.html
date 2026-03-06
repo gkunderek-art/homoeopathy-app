@@ -398,7 +398,6 @@ function renderResults(app){
   </div>`;
   
   const labels=['✦ Best Match','2nd','3rd','4th'];
-  state.
 // Companion suggestions: for each condition, suggest 1-3 biochemic + 1 MT
 const COMPANIONS = {
   // HEAD
@@ -476,7 +475,7 @@ results.forEach((r,i)=>{
       </div>
       <div class="aff-note">As an Amazon Associate I earn from qualifying purchases</div>
       ${top ? (() => {
-        const comp = getCompanion(state.cond);
+        const comp = getCompanion(state.cid);
         return `<div class="companion-box">
           <div class="comp-title">💊 Combine With These For Better Results</div>
           <div class="comp-section">
@@ -547,7 +546,7 @@ render();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js')
+    navigator.serviceWorker.register('./sw.js')
       .then(reg => console.log('SW registered:', reg.scope))
       .catch(err => console.log('SW failed:', err));
   });
